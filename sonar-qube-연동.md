@@ -1,5 +1,4 @@
-SonarQube 서버 설정
-=======================
+# SonarQube 서버 설정
 
 ### sonar cloud 로 진행 <sup><a href="#ref1">1</a></sup>
 
@@ -25,14 +24,12 @@ SonarQube 서버 설정
 
 
 # GitHub Actions <sup><a href="#ref2">2</a></sup>
-=======================
 
 ### Analyze method -> gitHub action > Analysis Method
 
 github secret
 
 build file
-
 
 - settings > action > Environment secrets
   - SONAR_TOKEN
@@ -48,23 +45,20 @@ The 'sonar' task depends on compile tasks. This behavior is now deprecated and w
 ```
 => `property("sonar.gradle.skipCompile", true)` 적용
 
-
-
 3. SonarQube 서버 설정:
 -  https://www.sonarsource.com/products/sonarcloud/signup/
 2. SonarQube 프로젝트 생성:
 3. GitHub Actions 설정:
 4. Pull Request 분석 설정:
 
-GitLab과 SonarQube 연동
-=======================
+# GitLab과 SonarQube 연동
+
 1. SonarQube 서버 설정:
 2. GitLab CI/CD 설정:
 3. Merge Request 분석 설정:
 4. 품질 게이트 설정:
 
-머지 차단 설정
-=======================
+# 머지 차단 설정
 
 SonarQube의 품질 게이트 설정을 통해 관리
 
