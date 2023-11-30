@@ -1,3 +1,3 @@
 Welcome to the framework-research-solarb wiki!
 
-[sonar qube 연동]
+[[sonar qube 연동]]
