@@ -39,7 +39,40 @@ sonarcloud 에서 Administration / Analysis 이동.
 
 https://github.com/ignite-jihyun/framework-research-solarb/pull/2
 
-4. Pull Request 분석 설정:
+# Test coverage <sup>[4]</sup>
+
+`SonarCloud itself does not calculate coverage`\
+`third-party coverage tool and configure SonarCloud to import the results produced by that tool`
+
+### Java test coverage <sup>[5]</sup>
+
+https://docs.gradle.org/current/userguide/jacoco_plugin.html
+
+- https://github.com/ignite-jihyun/framework-research-solarb/issues/4
+- https://github.com/ignite-jihyun/framework-research-solarb/pull/6
+
+```kts
+allprojects {
+  apply(plugin = "jacoco")
+  tasks.withType<Test>() {
+    finalizedBy("jacocoTestReport")
+  }
+
+  tasks.withType<JacocoReport> {
+    reports {
+      xml.required.set(true)
+    }
+  }
+}
+```
+
+# block merge of pull requests sonarqube quality gate fail <sup>[6]</sup>
+
+https://github.com/ignite-jihyun/framework-research-solarb/issues/4#issuecomment-1835818002
+
+- github repository settings > branches
+  - Require status checks to pass before merging
+  - Do not allow bypassing the above settings
 
 # GitLab과 SonarQube 연동
 
@@ -63,6 +96,13 @@ SonarQube의 품질 게이트 설정을 통해 관리
 
 <!--Reference links in article-->
 [1]: https://docs.sonarsource.com/sonarcloud/getting-started/github/
+
 [2]: https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/
 
 [3]: https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions
+
+[4]: https://docs.sonarsource.com/sonarcloud/enriching/test-coverage/overview/
+
+[5]: https://docs.sonarsource.com/sonarcloud/enriching/test-coverage/java-test-coverage/
+
+[6]: https://community.sonarsource.com/t/how-to-block-the-merge-of-pull-requests-when-sonarqube-quality-gate-is-failed-with-github/19516/1
