@@ -22,33 +22,23 @@
   - GitHub repositories 에서만 가능
 - CI-based analysis
 
+# GitHub Actions
 
-# GitHub Actions <sup>[2]</sup>
+### Analyze method -> gitHub action > Analysis Method <sup>[2]</sup>
 
-### Analyze method -> gitHub action > Analysis Method
+- https://sonarcloud.io/project/overview
 
-github secret
+sonarcloud 에서 Administration / Analysis 이동.
 
-build file
+- With GitHub Actions 선택 하는 경우 SONAR_TOKEN, GRADLE 설정 파일, .github/workflows/build.yml 노출
+- SONAR_TOKEN github secret 등록 <sup>[3]</sup>
+  - settings > Security> action > Repository secrets
+    - .github/workflows/build.yml 수정 필요 없음
+  - ~~settings > Security> action > Environment secrets~~
+  - ~~.github/workflows/build.yml environment 적용 필요~~
 
-- settings > action > Environment secrets
-  - SONAR_TOKEN
-    - sonar cloud > organization > security > Generate token
-  - SONAR_ORGANIZATION
-    - sonar cloud > organization > setting > organization key
+https://github.com/ignite-jihyun/framework-research-solarb/pull/2
 
-- Analysis Parameters 적용
-
-```
-The 'sonarqube' task depends on compile tasks. This behavior is now deprecated and will be removed in version 5.x. To avoid implicit compilation, set property 'sonar.gradle.skipCompile' to 'true' and make sure your project is compiled, before analysis has started.
-The 'sonar' task depends on compile tasks. This behavior is now deprecated and will be removed in version 5.x. To avoid implicit compilation, set property 'sonar.gradle.skipCompile' to 'true' and make sure your project is compiled, before analysis has started.
-```
-=> `property("sonar.gradle.skipCompile", true)` 적용
-
-3. SonarQube 서버 설정:
--  https://www.sonarsource.com/products/sonarcloud/signup/
-2. SonarQube 프로젝트 생성:
-3. GitHub Actions 설정:
 4. Pull Request 분석 설정:
 
 # GitLab과 SonarQube 연동
@@ -74,3 +64,5 @@ SonarQube의 품질 게이트 설정을 통해 관리
 <!--Reference links in article-->
 [1]: https://docs.sonarsource.com/sonarcloud/getting-started/github/
 [2]: https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/
+
+[3]: https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions
