@@ -1,6 +1,6 @@
 # SonarQube 서버 설정
 
-### sonar cloud 로 진행 <sup><a href="#ref1">1</a></sup>
+### sonar cloud 로 진행 [1]
 
 ### sonar cloud 계정생성
 - https://www.sonarsource.com/products/sonarcloud/signup/
@@ -63,9 +63,11 @@ The 'sonar' task depends on compile tasks. This behavior is now deprecated and w
 SonarQube의 품질 게이트 설정을 통해 관리
 
 # reference
+[1]: https://docs.sonarsource.com/sonarcloud/getting-started/github/">SonarCloud GitHub integration
+[2]: https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/
 
-<p id="ref1">1. <a href="https://docs.sonarsource.com/sonarcloud/getting-started/github/">SonarCloud GitHub integration</a></p>
-<p id="ref2">2. <a href="https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/">Analyze your repository with GitHub Actions</a></p>
+<p>1. <a href="https://docs.sonarsource.com/sonarcloud/getting-started/github/">SonarCloud GitHub integration</a></p>
+<p>2. <a href="https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/">Analyze your repository with GitHub Actions</a></p>
 
 <p><a href="https://docs.sonarsource.com/sonarcloud/improving/clean-as-you-code/">Clean as You Code</a></p>
 <p><a href="https://docs.sonarqube.org/latest/analysis/github-integration/">GitHub integration</a></p>
