@@ -76,14 +76,7 @@ https://github.com/ignite-jihyun/framework-research-solarb/issues/4#issuecomment
 
 # GitLab과 SonarQube 연동
 
-1. SonarQube 서버 설정:
-2. GitLab CI/CD 설정:
-3. Merge Request 분석 설정:
-4. 품질 게이트 설정:
-
-# 머지 차단 설정
-
-SonarQube의 품질 게이트 설정을 통해 관리
+TODO
 
 # reference
 [sonar cloud getting start github](https://docs.sonarsource.com/sonarcloud/getting-started/github/)
