@@ -79,13 +79,18 @@ https://github.com/ignite-jihyun/framework-research-solarb/issues/4#issuecomment
 TODO
 
 # reference
+
 [sonar cloud getting start github](https://docs.sonarsource.com/sonarcloud/getting-started/github/)
+
 [sonar cloud github action](https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/github-actions-for-sonarcloud/)
 
-<p><a href="https://docs.sonarsource.com/sonarcloud/improving/clean-as-you-code/">Clean as You Code</a></p>
-<p><a href="https://docs.sonarqube.org/latest/analysis/github-integration/">GitHub integration</a></p>
-<p><a href="https://docs.sonarsource.com/sonarqube/latest/devops-platform-integration/gitlab-integration/">GitLab integration</a></p>
-<p><a href="https://docs.sonarsource.com/sonarcloud/improving/quality-gates/">SonarCloud Quality gates</a></p>
+[Clean as You Code](https://docs.sonarsource.com/sonarcloud/improving/clean-as-you-code/)
+
+[GitHub integration](https://docs.sonarqube.org/latest/analysis/github-integration/)
+
+[GitLab integration](https://docs.sonarsource.com/sonarqube/latest/devops-platform-integration/gitlab-integration/)
+
+[SonarCloud Quality gates](https://docs.sonarsource.com/sonarcloud/improving/quality-gates/)
 
 <!--Reference links in article-->
 [1]: https://docs.sonarsource.com/sonarcloud/getting-started/github/
