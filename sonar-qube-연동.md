@@ -86,14 +86,17 @@ https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/gitlab-
 
 # GitLab과 SonarQube 연동
 
+https://docs.sonarsource.com/sonarcloud/getting-started/gitlab/
+
 gitlab/github sonar cloud 동일 계정으로 등록 불가
 
 - sonar cloud 로그인 시 github 계정 사용한 경우 해당 계정내 repository 만 등록 가능
 - gitlab 계정으로 로그인 시 아이디가 동일한 경우(solarb@ignite.co.kr) sonar cloud 기존 계정 삭제 됨
 
-https://docs.sonarsource.com/sonarcloud/getting-started/gitlab/
-
 github 설정시와 토큰 등록 하는 UI, 환경 변수 등록, github action, gitlab pipeline 문법 차이등을 제외 하면 거의 동일
+
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/2b1cb949-28ba-45ab-8523-9af559b27026)
+
 
 # reference
 
