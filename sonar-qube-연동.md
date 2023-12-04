@@ -66,23 +66,13 @@ allprojects {
 }
 ```
 
-# block merge of pull requests sonarqube quality gate fail <sup>[6]</sup>
+# github block merge of pull requests sonarqube quality gate fail <sup>[6]</sup>
 
 https://github.com/ignite-jihyun/framework-research-solarb/issues/4#issuecomment-1835818002
 
 - github repository settings > branches
   - Require status checks to pass before merging
   - Do not allow bypassing the above settings
-
-quality gate fail 시 merge 불가 하도록 적용하는 부분은 파이프라인이 실패하도록 처리
-
-https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/gitlab-ci/#failing-the-pipeline-job-when-the-sonarcloud-quality-gate-fails
-.gitlab-ci.yml sonar.qualitygate.wait 적용
-
-```yml
-  script: gradle sonarqube
-    -Dsonar.qualitygate.wait=true
-```
 
 # GitLab과 SonarQube 연동
 
@@ -95,8 +85,17 @@ gitlab/github sonar cloud 동일 계정으로 등록 불가
 
 github 설정시와 토큰 등록 하는 UI, 환경 변수 등록, github action, gitlab pipeline 문법 차이등을 제외 하면 거의 동일
 
-![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/2b1cb949-28ba-45ab-8523-9af559b27026)
+quality gate fail 시 merge 불가 하도록 적용하는 부분은 파이프라인이 실패하도록 처리
 
+https://docs.sonarsource.com/sonarcloud/advanced-setup/ci-based-analysis/gitlab-ci/#failing-the-pipeline-job-when-the-sonarcloud-quality-gate-fails
+.gitlab-ci.yml sonar.qualitygate.wait 적용
+
+```yml
+  script: gradle sonarqube
+    -Dsonar.qualitygate.wait=true
+```
+
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/2b1cb949-28ba-45ab-8523-9af559b27026)
 
 # reference
 
