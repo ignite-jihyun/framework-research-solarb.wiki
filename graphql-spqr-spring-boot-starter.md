@@ -208,6 +208,9 @@ board:comment = 1:N
 <img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/9e035520-ec99-4df7-bd82-79323d7845a5" width="500px"/>
 <img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/c2fc037f-c036-43f9-b9e3-68eb478d8b90" width="500px"/>
 
+여러건의 board 가 조회 되었고 comment 를 추가로 조회 한 경우 @GraphQLContext 로 연결된 @GraphQLQuery 에서 건건이 조회 하지 않고
+env.dataFetchingEnvironment.getDataLoader 통해서 검색조건을 취합 일괄 조회 후 맵핑
+
 ```graphql
 type Board {
   audit: Audit
@@ -235,16 +238,6 @@ lastThreeComments: dataloader 사용 마지막 3개 comment 조회
 - select board 1, select comment 1
 lastThreeCommentsByBoardId: id 만 추출 해서 전달 마지막 3개 comment 조회
 - select board 1, select comment 1
-
-여러건의 board 가 조회 되었고 comment 를 추가로 조회 한 경우 @GraphQLContext 로 연결된 @GraphQLQuery 에서 건건이 조회 하지 않고
-env.dataFetchingEnvironment.getDataLoader 통해서 검색조건을 취합 일괄 조회 후 맵핑
-
-data loader 로 전달된 board 객체와 comment 일괄 조회에서 출력된 board 객체(lazy loading/id 만 있는 상태) 동등성 비교에 실패 맵핑 되지 않는 문제가 있었습니다.
-- hashCode, equals 추가 필요
-  - https://vmaks.github.io/2019/11/27/how-to-implement-equals-hashcode-for-kotlin-entity/
- 
-조회 구현 부는 ResearchDataLoaderRegistryFactory 에 작성
-
 
 ```kotlin
 class GraphqlSpqrController(
@@ -315,9 +308,94 @@ class ResearchDataLoaderRegistryFactory(
 }
 ```
 
+---
+data loader 로 전달된 board 객체와 comment 일괄 조회에서 출력된 board 객체(lazy loading/id 만 있는 상태) 동등성 비교에 실패 맵핑 되지 않는 문제가 있었습니다.
+- hashCode, equals 추가 필요
+  - https://vmaks.github.io/2019/11/27/how-to-implement-equals-hashcode-for-kotlin-entity/
+ 
+조회 구현 부는 ResearchDataLoaderRegistryFactory 에 작성
+
+
 # relay
 
+[Relay](https://relay.dev/)
+
+목표 
+- [relay-examples](https://github.com/relayjs/relay-examples) data store 는 변경해서 실행 
+
+Lunit Webinar｜GraphQL 1부 Relay를 활용한 React Frontend 개발 방법
+https://www.youtube.com/watch?v=At2yxGyT_fA&ab_channel=%EB%A3%A8%EB%8B%9BLunit
+
+Lunit Webinar｜GraphQL 2부 Relay에 대응하는 Golang Server API 개발 방법
+https://www.youtube.com/watch?v=4-t73hJi1k4&ab_channel=%EB%A3%A8%EB%8B%9BLunit
+
+PyCon KR 2023 Relay on Django React와 공생하기 강정석
+https://www.youtube.com/watch?v=vNr7ebslNsU&ab_channel=PyConKorea
+
 # 테스트코드
+
+## 테스트 데이터 구성
+
+- /main/resource/data.sql
+  - application/test 동일 데이터로 사용
+  - /test/resource/data.sql
+    - 같이 배치 하는 경우 테스트 실행시 test resource 만 실행될줄 알았으나 main/test 순차 실행
+    - /org/springframework/boot/sql/init/AbstractScriptDatabaseInitializer.java:114
+
+https://github.com/ignite-jihyun/framework-research-solarb/blob/ab1e3f8329039fa37e28e5e23d79b2ec4365f3ad/graphql-spqr-spring-boot-starter/src/main/resources/data.sql#L19
+
+
+## 테스트 구성
+
+- WebTestClient 를 사용한 전체 요청 테스트
+- @TestMethodOrder(MethodOrderer.OrderAnnotation::class) 사용
+  - query 테스트는 order 1
+  - mutation 테스트는 order 2 로 적용
+데이터 변경 되지 않은 상태에서 조회 테스트 실행 후 수정 테스트 실행
+
+테스트할 end point 하나 공통된 부분은 method 로 적용 하고 쿼리 - 응답값 형태로 테스트 작성
+
+```
+    @Test
+    @Order(1)
+    fun board() {
+        val query = """ {board(boardId: 2) { id title comments { id content } }} """
+        val expectedJSON = """ {"data":{"board":{"id":2,"title":"board title 2","comments":[{"id":3},{"id":4}]}}} """
+        expectQueryResult(query, expectedJSON)
+    }
+
+    @Test
+    @Order(2)
+    fun mutationBoard() {
+        val query = """ mutation {board(board: {title: "title 4", content: "content: 4"})} """
+        val expectedJSON = """ {"data":{"board":4}} """
+        expectQueryResult(query, expectedJSON)
+    }
+
+    private fun expectQueryResult(query: String, expectedJSON: String) {
+        webTestClient.post()
+            .uri(GRAPHQL_PATH)
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(Mono.just(toJSON(query)), String::class.java)
+            .exchange()
+            .expectStatus().isOk()
+            .expectBody().json(
+                expectedJSON,
+                false,
+            )
+    }
+
+    private fun toJSON(query: String): String {
+        return try {
+            JSONObject().put("query", query).toString()
+        } catch (e: JSONException) {
+            throw RuntimeException(e)
+        }
+    }
+```
+
+https://github.com/ignite-jihyun/framework-research-solarb/blob/9924921aa22692732324fde7fe4139b36dc2e514/graphql-spqr-spring-boot-starter/src/test/java/com/ignite/solarb/graphqlspqr/GraphqlSpqrControllerTest.kt#L28
+
 
 ---
 
