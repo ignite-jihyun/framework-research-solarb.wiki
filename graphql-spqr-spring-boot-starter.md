@@ -110,7 +110,7 @@ GraphQLType, GraphQLQuery annotation 으로 스키마 주석 추가
 input 으로 생성된 schema 에 주석 GraphQLType 외 주석 추가 되지 않음.
 
 자동생성된 스키마
-```
+```json
 ...
 
 #
