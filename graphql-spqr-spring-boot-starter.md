@@ -111,7 +111,8 @@ input 으로 생성된 schema 에 주석 GraphQLType 외 주석 추가 되지 �
 
 자동생성된 스키마
 ```json
-...
+
+// ...
 
 #
 type Board {
@@ -146,7 +147,7 @@ input Board2Input {
   title: String
 }
 
-...
+// ...
 
 # Built-in scalar representing a local date-time
 scalar LocalDateTime
