@@ -60,32 +60,127 @@ spring-boot-starter-web:3.2.1 에서 동작 하지 않으나 동일 날짜 relea
 
 ```kotlin
 @GraphQLApi
-@Controller
+@Service
 class GraphqlSpqrService(
     val boardRepository: BoardRepository,
+    val boardRepository2: BoardRepository2,
     val commentRepository: CommentRepository,
 ) {
-    @GraphQLQuery
+    @GraphQLQuery(description = "get board by id")
     fun board(boardId: Long): Board {
         return boardRepository.findById(boardId).orElseThrow()
     }
 
-    @GraphQLQuery
+    @GraphQLQuery(description = "get board2 with dummy input")
+    fun board2s(board2: Board2): List<Board2> {
+        return boardRepository2.findAll()
+    }
+
+    @GraphQLQuery(description = "comments context by board")
     fun comments(@GraphQLContext board: Board): List<Comment> {
         return commentRepository.findByBoard(board)
     }
 
-    @GraphQLMutation
+    @GraphQLMutation(description = "save board")
     fun board(board: Board): Long {
         return boardRepository.save(board).id!!
     }
 }
 ```
 
+```kotlin
+@GraphQLType(description = "Board2")
+@Entity(name = "`board2`")
+class Board2 : PrimaryKeyEntity() {
+    @GraphQLQuery(description = "title")
+    var title: String = ""
+
+    @GraphQLQuery(description = "content")
+    var content: String = ""
+
+
+    @Embedded
+    var audit: Audit = Audit()
+
+    fun isNew(): Boolean = id == null
+}
+```
+
+GraphQLType, GraphQLQuery annotation 으로 스키마 주석 추가
+input 으로 생성된 schema 에 주석 GraphQLType 외 주석 추가 되지 않음.
+
+자동생성된 스키마
+```
+...
+
+#
+type Board {
+  audit: Audit
+
+  # comments context by board
+  comments: [Comment]
+  content: String
+  id: Long
+  new: Boolean!
+  title: String
+}
+
+# Board2
+type Board2 {
+  audit: Audit
+
+  # content
+  content: String
+  id: Long
+  new: Boolean!
+
+  # title
+  title: String
+}
+
+# Board2
+input Board2Input {
+  audit: AuditInput
+  content: String
+  id: Long
+  title: String
+}
+
+...
+
+# Built-in scalar representing a local date-time
+scalar LocalDateTime
+
+# A 64-bit signed integer
+scalar Long
+
+# Mutation root
+type Mutation {
+  # save board
+  board(board: Board2Input): Long!
+}
+
+# Query root
+type Query {
+  # get board by id
+  board(boardId: Long!): Board
+
+  # get board2 with dummy input
+  board2s(board2: Board2Input): [Board2]
+}
+```
+
+---
+
 @GraphQLApi
 - `All beans in Spring's application context annotated with @GraphqlApi are considered to be operation sources`
 - @Controller/@Component/@Service/@Repository or @Bean 에 모두 적용 할 수 있다고 되어있으나 generic type 에 대해서는 schemaGenerator 로 적용 필요
   - https://github.com/leangen/graphql-spqr/wiki/Errors#generic-top-level-singletons
+
+---
+
+동일 query, mutation 을 사용하는 경우 정상동작..
+먼저 등록된 endpoint 로 사용되는걸로 보임 (Controller, Service 각각에 같은 메소드명으로 적용한 경우 Service 로직이 동작)
 
 
 # data loader
