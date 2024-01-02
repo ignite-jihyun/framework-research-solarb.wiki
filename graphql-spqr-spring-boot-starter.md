@@ -110,7 +110,7 @@ GraphQLType, GraphQLQuery annotation 으로 스키마 주석 추가
 input 으로 생성된 schema 에 주석 GraphQLType 외 주석 추가 되지 않음.
 
 자동생성된 스키마
-```json
+```graphql
 
 // ...
 
@@ -183,8 +183,43 @@ type Query {
 동일 query, mutation 을 사용하는 경우 정상동작..
 먼저 등록된 endpoint 로 사용되는걸로 보임 (Controller, Service 각각에 같은 메소드명으로 적용한 경우 Service 로직이 동작)
 
+---
+
+문서에는 playground 주소가 /ide 라고 되어있지만 실제로는 /gui 입니다.
+
+데모: http://localhost:8080/gui
+
+---
+
+post man 에서 graphql endpoint 를 입력하면 query/mutation 을 클릭해 작성 할 수 있습니다.
+
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/bd9a19c9-9583-4437-8e25-dd7817f00a4a)
+
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/d680b8d2-44b6-4330-9b01-507111fe6a0a)
+
+---
 
 # data loader
+
+```graphql
+type Board {
+  audit: Audit
+
+  # comments context by board
+  comments: [Comment]
+  commentsByDataLoader: [Comment]
+  commentsByDataLoaderByBoardId: [Comment]
+  content: String
+  id: Long
+  lastThreeComments: [Comment]
+  lastThreeCommentsByBoardId: [Comment]
+  new: Boolean!
+  title: String
+}
+```
+
+
+
 
 # relay
 
