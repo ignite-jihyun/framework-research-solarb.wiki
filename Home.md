@@ -17,3 +17,5 @@ docker-compose.yml
 - mariadb:10.6.13
 - redis:alpine
 - adminer
+
+[[graphql-spqr-spring-boot-starter]]
