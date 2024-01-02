@@ -355,7 +355,7 @@ https://github.com/ignite-jihyun/framework-research-solarb/blob/ab1e3f8329039fa3
 
 테스트할 end point 하나 공통된 부분은 method 로 적용 하고 쿼리 - 응답값 형태로 테스트 작성
 
-```
+```kotlin
     @Test
     @Order(1)
     fun board() {
