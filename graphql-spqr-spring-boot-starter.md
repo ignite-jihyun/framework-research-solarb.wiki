@@ -201,6 +201,14 @@ post man 에서 graphql endpoint 를 입력하면 query/mutation 을 클릭해 �
 
 # data loader
 
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/b3e1fb3a-387a-4e96-a6ed-d77fce71705b)
+
+board:comment = 1:N
+
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/9e035520-ec99-4df7-bd82-79323d7845a5)
+![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/c2fc037f-c036-43f9-b9e3-68eb478d8b90)
+
+
 ```graphql
 type Board {
   audit: Audit
@@ -218,8 +226,95 @@ type Board {
 }
 ```
 
+comments: @OneToMany 조회 또는 @GraphQLContext 사용한 조회 동일 결과
+- select board 1, select comment 3
+commentsByDataLoader: dataloader 사용
+- select board 1, select comment 1
+commentsByDataLoaderByBoardId: @GraphQLContext 로 연결된 @GraphQLQuery 에서 id 만 추출 해서 전달
+- select board 1, select comment 1
+lastThreeComments: dataloader 사용 마지막 3개 comment 조회
+- select board 1, select comment 1
+lastThreeCommentsByBoardId: id 만 추출 해서 전달 마지막 3개 comment 조회
+- select board 1, select comment 1
+
+여러건의 board 가 조회 되었고 comment 를 추가로 조회 한 경우 @GraphQLContext 로 연결된 @GraphQLQuery 에서 건건이 조회 하지 않고
+env.dataFetchingEnvironment.getDataLoader 통해서 검색조건을 취합 일괄 조회 후 맵핑
+
+data loader 로 전달된 board 객체와 comment 일괄 조회에서 출력된 board 객체(lazy loading/id 만 있는 상태) 동등성 비교에 실패 맵핑 되지 않는 문제가 있었습니다.
+- hashCode, equals 추가 필요
+  - https://vmaks.github.io/2019/11/27/how-to-implement-equals-hashcode-for-kotlin-entity/
+ 
+조회 구현 부는 ResearchDataLoaderRegistryFactory 에 작성
 
 
+```kotlin
+class GraphqlSpqrController(
+// ...
+    @GraphQLQuery
+    fun commentsByDataLoader(@GraphQLContext board: Board, @GraphQLEnvironment env: ResolutionEnvironment): CompletableFuture<List<Comment>> {
+        return env.dataFetchingEnvironment.getDataLoader<Board, List<Comment>>("commentsByDataLoader").load(board)
+    }
+
+    @GraphQLQuery
+    fun lastThreeComments(@GraphQLContext board: Board, @GraphQLEnvironment env: ResolutionEnvironment): CompletableFuture<List<Comment>> {
+        return env.dataFetchingEnvironment.getDataLoader<Board, List<Comment>>("lastThreeComments").load(board)
+    }
+
+    @GraphQLQuery
+    fun commentsByDataLoaderByBoardId(@GraphQLContext board: Board, @GraphQLEnvironment env: ResolutionEnvironment): CompletableFuture<List<Comment>> {
+        return env.dataFetchingEnvironment.getDataLoader<Long, List<Comment>>("commentsByDataLoaderByBoardId").load(board.id)
+    }
+
+    @GraphQLQuery
+    fun lastThreeCommentsByBoardId(@GraphQLContext board: Board, @GraphQLEnvironment env: ResolutionEnvironment): CompletableFuture<List<Comment>> {
+        return env.dataFetchingEnvironment.getDataLoader<Long, List<Comment>>("lastThreeCommentsByBoardId").load(board.id)
+    }
+```
+
+```kotlin
+@Component
+class ResearchDataLoaderRegistryFactory(
+    val commentRepository: CommentRepository,
+) : DataLoaderRegistryFactory {
+    override fun createDataLoaderRegistry(): DataLoaderRegistry {
+        return DataLoaderRegistry()
+            .register("commentsByDataLoader", DataLoaderFactory.newMappedDataLoader(commentsByDataLoader, DataLoaderOptions.newOptions()))
+            .register("lastThreeComments", DataLoaderFactory.newMappedDataLoader(lastThreeComments, DataLoaderOptions.newOptions()))
+            .register("commentsByDataLoaderByBoardId", DataLoaderFactory.newMappedDataLoader(commentsByDataLoaderByBoardId, DataLoaderOptions.newOptions()))
+            .register("lastThreeCommentsByBoardId", DataLoaderFactory.newMappedDataLoader(lastThreeCommentsByBoardId, DataLoaderOptions.newOptions()))
+    }
+
+    val commentsByDataLoader: MappedBatchLoader<Board, List<Comment>> =
+        MappedBatchLoader { boards ->
+            CompletableFuture.supplyAsync {
+                val commentsByBoardId = commentRepository.findByBoardIn(boards.toList()).groupBy { it.board.id }
+                boards.associateWith { board -> commentsByBoardId[board.id] ?: emptyList() }
+            }
+        }
+
+    val lastThreeComments: MappedBatchLoader<Board, List<Comment>> =
+        MappedBatchLoader { boards ->
+            CompletableFuture.supplyAsync {
+                val commentsByBoardId: Map<Long, List<Comment>> = commentRepository.findLastThreeByPostIdIn(boards.mapNotNull { it.id }).groupBy { it.board.id!! }
+                boards.associateWith { board -> commentsByBoardId[board.id] ?: emptyList() }
+            }
+        }
+
+    val commentsByDataLoaderByBoardId: MappedBatchLoader<Long, List<Comment>> =
+        MappedBatchLoader { boardIds ->
+            CompletableFuture.supplyAsync {
+                commentRepository.findByBoardIds(boardIds.toList()).groupBy { it.board.id }
+            }
+        }
+
+    val lastThreeCommentsByBoardId: MappedBatchLoader<Long, List<Comment>> =
+        MappedBatchLoader { boardIds ->
+            CompletableFuture.supplyAsync {
+                commentRepository.findLastThreeByPostIdIn(boardIds.toList()).groupBy { it.board.id }
+            }
+        }
+}
+```
 
 # relay
 
