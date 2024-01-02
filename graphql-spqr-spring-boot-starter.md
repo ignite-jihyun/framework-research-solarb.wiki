@@ -193,9 +193,9 @@ type Query {
 
 post man 에서 graphql endpoint 를 입력하면 query/mutation 을 클릭해 작성 할 수 있습니다.
 
-![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/bd9a19c9-9583-4437-8e25-dd7817f00a4a)
+<img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/bd9a19c9-9583-4437-8e25-dd7817f00a4a" width="500px"/>
 
-![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/d680b8d2-44b6-4330-9b01-507111fe6a0a)
+<img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/d680b8d2-44b6-4330-9b01-507111fe6a0a" width="500px"/>
 
 ---
 
