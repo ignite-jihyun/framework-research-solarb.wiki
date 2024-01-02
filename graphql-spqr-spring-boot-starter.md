@@ -205,9 +205,8 @@ post man 에서 graphql endpoint 를 입력하면 query/mutation 을 클릭해 �
 
 board:comment = 1:N
 
-![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/9e035520-ec99-4df7-bd82-79323d7845a5)
-![image](https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/c2fc037f-c036-43f9-b9e3-68eb478d8b90)
-
+<img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/9e035520-ec99-4df7-bd82-79323d7845a5" width="500px"/>
+<img src="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/c2fc037f-c036-43f9-b9e3-68eb478d8b90" width="500px"/>
 
 ```graphql
 type Board {
