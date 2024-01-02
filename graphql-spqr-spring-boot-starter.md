@@ -29,12 +29,64 @@ ex)
 
 # graphql-spqr-spring-boot-starter
 
-graphql-spqr
-graphql-spqr-spring-boot-starter
+graphql-java
+- graphql-spqr
+  - graphql-spqr-spring-boot-starter
+
+graphql-java: [GraphQL](https://github.com/graphql/graphql-spec) Java implementation.
+GraphQL SPQR: GraphQL Schema Publisher & Query Resolver
+graphql-spqr-spring-boot-starter: SPQR-powered [Spring Boot starter](https://github.com/leangen/graphql-spqr-spring-boot-starter).
+- aims to make it dead simple to add a GraphQL API to any Spring Boot project.
 
 ```
 We're working on a SPQR-powered [Spring Boot starter](https://github.com/leangen/graphql-spqr-spring-boot-starter). The project is still very young, but already functional.
 ```
+이라고 멘션이 있긴하나 Apr 8, 2018 시작 프로젝트
+
+https://github.com/leangen/graphql-spqr-spring-boot-starter/releases
+- [1.0.0] - 2023-06-27
+
+## dependency
+
+```kts
+implementation("org.springframework.boot:spring-boot-starter-web:3.1.6")
+implementation("io.leangen.graphql:graphql-spqr-spring-boot-starter:1.0.0")
+```
+graphql-spqr-spring-boot-starter 만 추가하면 graphql-java, graphql-spqr 의존성이 적용되어 있는 상태
+spring-boot-starter-web:3.2.1 에서 동작 하지 않으나 동일 날짜 release 된 3.1.7 에서는 정상 동작 합니다.(Dec 21, 2023)
+- 동일 문제로 issue 등록 된 상태
+
+## code
+
+```kotlin
+@GraphQLApi
+@Controller
+class GraphqlSpqrService(
+    val boardRepository: BoardRepository,
+    val commentRepository: CommentRepository,
+) {
+    @GraphQLQuery
+    fun board(boardId: Long): Board {
+        return boardRepository.findById(boardId).orElseThrow()
+    }
+
+    @GraphQLQuery
+    fun comments(@GraphQLContext board: Board): List<Comment> {
+        return commentRepository.findByBoard(board)
+    }
+
+    @GraphQLMutation
+    fun board(board: Board): Long {
+        return boardRepository.save(board).id!!
+    }
+}
+```
+
+@GraphQLApi
+- `All beans in Spring's application context annotated with @GraphqlApi are considered to be operation sources`
+- @Controller/@Component/@Service/@Repository or @Bean 에 모두 적용 할 수 있다고 되어있으나 generic type 에 대해서는 schemaGenerator 로 적용 필요
+  - https://github.com/leangen/graphql-spqr/wiki/Errors#generic-top-level-singletons
+
 
 # data loader
 
@@ -45,11 +97,17 @@ We're working on a SPQR-powered [Spring Boot starter](https://github.com/leangen
 ---
 
 star
-dgs-framework: 2.9k
-graphql-spqr: 1.1k
-graphql-spqr-spring-boot-starter: 268
+- graphql-java: 6k
+- dgs-framework: 2.9k
+- graphql-spqr: 1.1k
+- graphql-spqr-spring-boot-starter: 268
+- spring-graphql: 1.5k
+- graphql-kotlin: 1.7k
 
-
-https://github.com/Netflix/dgs-framework
-https://github.com/leangen/graphql-spqr
-https://github.com/leangen/graphql-spqr-spring-boot-starter
+link
+- https://github.com/graphql-java/graphql-java
+- https://github.com/spring-projects/spring-graphql
+- https://github.com/Netflix/dgs-framework
+- https://github.com/leangen/graphql-spqr
+- https://github.com/leangen/graphql-spqr-spring-boot-starter
+- https://github.com/ExpediaGroup/graphql-kotlin
