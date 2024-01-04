@@ -324,8 +324,9 @@ data loader 로 전달된 board 객체와 comment 일괄 조회에서 출력된 
 
 https://github.com/ignite-jihyun/framework-research-solarb/issues/20
 
-목표 
-- 
+<img src ="https://github.com/ignite-jihyun/framework-research-solarb/assets/122667381/4ce71e36-b8ea-43d6-8bd4-cfd19e50cad0" with="300px" /> 
+
+---
 
 Lunit Webinar｜GraphQL 1부 Relay를 활용한 React Frontend 개발 방법
 https://www.youtube.com/watch?v=At2yxGyT_fA&ab_channel=%EB%A3%A8%EB%8B%9BLunit
