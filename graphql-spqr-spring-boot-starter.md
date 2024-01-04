@@ -318,10 +318,14 @@ data loader 로 전달된 board 객체와 comment 일괄 조회에서 출력된 
 
 # relay
 
-[Relay](https://relay.dev/)
+[Relay](https://relay.dev/) 
+
+[relay-examples](https://github.com/relayjs/relay-examples) todo sample graphql-spqr-spring-boot-starter 에서 실행 되도록 적용
+
+https://github.com/ignite-jihyun/framework-research-solarb/issues/20
 
 목표 
-- [relay-examples](https://github.com/relayjs/relay-examples) data store 는 변경해서 실행 
+- 
 
 Lunit Webinar｜GraphQL 1부 Relay를 활용한 React Frontend 개발 방법
 https://www.youtube.com/watch?v=At2yxGyT_fA&ab_channel=%EB%A3%A8%EB%8B%9BLunit
